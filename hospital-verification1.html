@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioLynx | Hospital Verification</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        blood: {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            200: '#fecaca',
+                            300: '#fca5a5',
+                            400: '#f87171',
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            800: '#991b1b',
+                            900: '#7f1d1d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .verif-box {
+            max-width: 500px;
+            margin: 60px auto;
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            background: white;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 14px 16px;
+            margin: 8px 0;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            border-color: #dc2626;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+        }
+
+        .btn-verify {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+            margin-top: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-verify:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3);
+        }
+
+        .btn-verify:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #recaptcha-container {
+            margin: 16px 0;
+        }
+
+        .otp-section {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f0fdf4;
+            border-radius: 12px;
+            border: 2px solid #22c55e;
+        }
+
+        .status-message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        .status-success {
+            background: #f0fdf4;
+            color: #166534;
+            border: 1px solid #22c55e;
+        }
+
+        .status-error {
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #ef4444;
+        }
+
+        .status-info {
+            background: #eff6ff;
+            color: #1e40af;
+            border: 1px solid #3b82f6;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 font-sans">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-gradient-to-r from-gray-900 to-gray-800 shadow-xl">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex h-16 items-center justify-between">
+                <a href="index1.html" class="flex items-center gap-3">
+                    <div
+                        class="from-blood-500 to-blood-700 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br">
+                        <svg class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C8.5 7 6 10.5 6 14a6 6 0 1012 0c0-3.5-2.5-7-6-12z" />
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold text-white">BioLynx</span>
+                </a>
+                <a href="hospital1.html" class="text-gray-300 hover:text-white transition-colors">← Back to Hospital
+                    Portal</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="verif-box">
+        <div class="mb-6">
+            <div
+                class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-blue-100 to-blue-200">
+                <svg class="h-10 w-10 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-900">Hospital Verification</h2>
+            <p class="mt-2 text-gray-500">Verify your hospital to join the BioLynx network</p>
+        </div>
+
+        <!-- Hospital Form Section -->
+        <div id="form-section">
+            <form id="hospitalVerificationForm" class="text-left">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Hospital Name *</label>
+                    <input type="text" name="hospitalName" placeholder="City General Hospital" class="input-field"
+                        required>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Official Email *</label>
+                    <input type="email" name="email" placeholder="admin@hospital.com" class="input-field" required>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Contact Number *</label>
+                    <div class="flex gap-2">
+                        <input type="text" value="+91" readonly
+                            class="input-field w-20 bg-gray-100 text-center font-semibold">
+                        <input type="tel" name="phone" placeholder="10-digit Phone" class="input-field flex-1" required
+                            pattern="[0-9]{10}">
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">License Number *</label>
+                    <input type="text" name="license" placeholder="LIC-12345678" class="input-field" required>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Full Address</label>
+                    <input type="text" name="address" placeholder="123 Medical Avenue, City Center" class="input-field">
+                </div>
+
+                <div id="recaptcha-container"></div>
+
+                <button type="submit" id="submit-btn" class="btn-verify">
+                    <span id="btn-text">Send OTP for Verification</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- OTP Verification Section (Hidden Initially) -->
+        <div id="otp-section" class="otp-section hidden">
+            <p class="text-green-700 font-semibold mb-3">✓ OTP Sent Successfully!</p>
+            <input type="text" id="otp-input" placeholder="Enter 6-digit OTP"
+                class="input-field text-center text-2xl tracking-widest" maxlength="6">
+            <button id="verify-otp-btn" class="btn-verify"
+                style="background: linear-gradient(135deg, #22c55e, #16a34a);">
+                Verify OTP & Complete
+            </button>
+            <button id="resend-otp-btn" class="mt-3 text-blood-600 font-medium hover:underline">
+                Resend OTP
+            </button>
+        </div>
+
+        <!-- Status Messages -->
+        <div id="status-message" class="hidden status-message"></div>
+    </div>
+
+    <script type="module" src="js/hospital-verification.js"></script>
+</body>
+
+</html>

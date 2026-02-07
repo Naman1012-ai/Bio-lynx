@@ -1,0 +1,2287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Dashboard - BioLynk</title>
+  <meta name="description" content="Hospital emergency blood request coordination dashboard.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Google Maps API -->
+  <script
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBpJr0SWeaSz-0CH5lnYL32MwFc9UzN4SU&libraries=geometry"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="../css/styles1.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            blood: {
+              50: '#fef2f2',
+              100: '#fee2e2',
+              200: '#fecaca',
+              300: '#fca5a5',
+              400: '#f87171',
+              500: '#ef4444',
+              600: '#dc2626',
+              700: '#b91c1c',
+              800: '#991b1b',
+              900: '#7f1d1d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="min-h-screen bg-gray-100 font-sans antialiased">
+
+  <!-- Enhanced Navigation -->
+  <nav class="sticky top-0 z-50 bg-gradient-to-r from-gray-900 to-gray-800 shadow-xl">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-20 items-center justify-between">
+        <!-- Logo -->
+        <a href="index1.html" class="group flex items-center gap-3">
+          <div class="relative">
+            <div
+              class="from-blood-500 to-blood-700 group-hover:shadow-blood-500/50 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br shadow-lg transition-all duration-300 group-hover:scale-105">
+              <svg class="h-7 w-7 text-white" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C8.5 7 6 10.5 6 14a6 6 0 1012 0c0-3.5-2.5-7-6-12z" />
+              </svg>
+            </div>
+            <div
+              class="absolute -right-1 -top-1 h-4 w-4 animate-pulse rounded-full border-2 border-gray-900 bg-green-500">
+            </div>
+          </div>
+          <div>
+            <span class="text-2xl font-bold text-white">BioLynk</span>
+            <p class="-mt-1 text-xs text-gray-400">Hospital Dashboard</p>
+          </div>
+        </a>
+
+        <!-- Nav Items -->
+        <div class="flex items-center gap-6">
+          <a href="index1.html"
+            class="hidden items-center gap-2 text-gray-300 transition-colors hover:text-white md:flex">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            Home
+          </a>
+
+          <a href="donor1.html"
+            class="bg-blood-600 hover:bg-blood-700 flex items-center gap-2 rounded-xl px-4 py-2 text-white transition-all">
+            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C8.5 7 6 10.5 6 14a6 6 0 1012 0c0-3.5-2.5-7-6-12z" />
+            </svg>
+            <span class="hidden sm:inline">Donor Portal</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hospital Authentication Section -->
+  <section id="hospital-auth" class="relative flex hidden min-h-[80vh] items-center overflow-hidden py-12">
+    <!-- Animated Background -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="bg-blood-500/10 animate-float absolute -right-40 -top-40 h-80 w-80 rounded-full blur-3xl"></div>
+      <div class="animate-float absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-blue-500/10 blur-3xl"
+        style="animation-delay: 1s;"></div>
+      <div
+        class="absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 animate-pulse rounded-full bg-purple-500/5 blur-3xl">
+      </div>
+    </div>
+
+    <!-- Floating Particles -->
+    <div class="pointer-events-none absolute inset-0">
+      <div class="bg-blood-400/30 animate-float absolute left-10 top-20 h-2 w-2 rounded-full"
+        style="animation-delay: 0.5s;"></div>
+      <div class="animate-float absolute right-20 top-40 h-3 w-3 rounded-full bg-blue-400/30"
+        style="animation-delay: 1.5s;"></div>
+      <div class="animate-float absolute bottom-32 left-20 h-2 w-2 rounded-full bg-green-400/30"
+        style="animation-delay: 2.5s;"></div>
+      <div class="animate-float absolute bottom-20 right-10 h-3 w-3 rounded-full bg-purple-400/30"
+        style="animation-delay: 3s;"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto w-full max-w-6xl px-4">
+      <div class="grid items-center gap-12 lg:grid-cols-2">
+        <!-- Left: Hero Text -->
+        <div class="animate-fade-in-up space-y-6 text-center lg:text-left">
+          <div
+            class="text-blood-700 inline-flex animate-pulse items-center gap-2 rounded-full bg-red-100 px-4 py-2 text-sm font-bold">
+            <span class="bg-blood-600 h-2 w-2 animate-ping rounded-full"></span>
+            Hospital Portal Access
+          </div>
+          <h1 class="text-5xl font-bold leading-tight text-gray-900">
+            Emergency Blood <br> <span
+              class="from-blood-600 to-blood-800 animate-gradient bg-gradient-to-r bg-clip-text text-transparent">Coordination
+              Center</span>
+          </h1>
+          <p class="text-xl text-gray-600">
+            Secure portal for hospitals to broadcast emergency blood requests to nearby verified donors in real-time.
+          </p>
+          <div class="flex flex-col justify-center gap-4 sm:flex-row lg:justify-start">
+            <button id="show-login-btn"
+              class="from-blood-600 to-blood-700 shadow-blood-500/30 hover:shadow-blood-500/40 animate-bounce-in rounded-2xl bg-gradient-to-r px-8 py-4 font-bold text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl">
+              <span class="flex items-center gap-2">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3H7a3 3 0 013 3v1" />
+                </svg>
+                Login to Portal
+              </span>
+            </button>
+            <button id="show-register-btn"
+              class="animate-bounce-in rounded-2xl border border-gray-100 bg-white px-8 py-4 font-bold text-gray-700 shadow-lg transition-all duration-300 hover:scale-105 hover:bg-gray-50 hover:shadow-xl"
+              style="animation-delay: 0.1s;">
+              <span class="flex items-center gap-2">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+                </svg>
+                Register Hospital
+              </span>
+            </button>
+          </div>
+
+          <div class="mt-8 grid grid-cols-3 gap-6 border-t border-gray-200 pt-8">
+            <div class="transform text-center transition-transform duration-300 hover:scale-110">
+              <div
+                class="from-blood-600 to-blood-800 bg-gradient-to-br bg-clip-text text-4xl font-bold text-gray-900 text-transparent">
+                24/7</div>
+              <div class="mt-1 text-sm text-gray-500">Emergency Support</div>
+            </div>
+            <div class="transform text-center transition-transform duration-300 hover:scale-110">
+              <div
+                class="bg-gradient-to-br from-blue-600 to-blue-800 bg-clip-text text-4xl font-bold text-gray-900 text-transparent">
+                15km</div>
+              <div class="mt-1 text-sm text-gray-500">Donor Radius</div>
+            </div>
+            <div class="transform text-center transition-transform duration-300 hover:scale-110">
+              <div
+                class="bg-gradient-to-br from-green-600 to-green-800 bg-clip-text text-4xl font-bold text-gray-900 text-transparent">
+                100%</div>
+              <div class="mt-1 text-sm text-gray-500">Verified Donors</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Auth Forms -->
+        <div class="relative">
+          <!-- Decorative Elements -->
+          <div class="bg-blood-500/10 absolute -right-20 -top-20 h-64 w-64 animate-pulse rounded-full blur-3xl"></div>
+          <div class="absolute -bottom-20 -left-20 h-64 w-64 animate-pulse rounded-full bg-blue-500/10 blur-3xl"
+            style="animation-delay: 0.5s;"></div>
+
+          <!-- Login Form Card -->
+          <div id="hospital-login-card"
+            class="animate-scale-in relative z-10 rounded-3xl border border-gray-100/50 bg-white/80 p-8 shadow-2xl backdrop-blur-xl">
+            <div class="mb-8 text-center">
+              <div
+                class="from-blood-100 to-blood-200 shadow-blood-500/20 animate-float mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br shadow-lg">
+                <svg class="text-blood-600 h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </div>
+              <h2 class="animate-fade-in-up text-3xl font-bold text-gray-900">Hospital Login</h2>
+              <p class="animate-fade-in-up mt-2 text-gray-500" style="animation-delay: 0.1s;">Access your dashboard</p>
+            </div>
+
+            <form id="hospital-login-form" class="space-y-5">
+              <div>
+                <label class="mb-2 block text-sm font-medium text-gray-700">Email / Hospital ID</label>
+                <input type="text" id="login-id" required
+                  class="focus:ring-blood-500 focus:border-blood-500 w-full rounded-xl border-2 border-gray-200 px-4 py-3 font-medium transition-all focus:ring-2"
+                  placeholder="Enter email or hospital ID">
+              </div>
+              <div>
+                <label class="mb-2 block text-sm font-medium text-gray-700">Password</label>
+                <input type="password" id="login-password" required
+                  class="focus:ring-blood-500 focus:border-blood-500 w-full rounded-xl border-2 border-gray-200 px-4 py-3 font-medium transition-all focus:ring-2"
+                  placeholder="••••••••">
+              </div>
+
+              <div id="login-error"
+                class="hidden rounded-lg bg-red-50 p-2 text-center text-sm font-medium text-red-500"></div>
+
+              <button type="submit"
+                class="from-blood-600 to-blood-700 hover:from-blood-700 hover:to-blood-800 shadow-blood-500/30 w-full rounded-xl bg-gradient-to-r py-4 font-bold text-white shadow-lg transition-all">
+                Secure Login
+              </button>
+            </form>
+
+            <p class="mt-6 text-center text-sm text-gray-500">
+              Not registered? <button id="switch-to-register" class="text-blood-600 font-bold hover:underline">Register
+                New Hospital</button>
+            </p>
+          </div>
+
+          <!-- Registration Form Card (Hidden) -->
+          <div id="hospital-register-card"
+            class="animate-scale-in relative z-10 hidden rounded-3xl border border-gray-100/50 bg-white/80 p-8 shadow-2xl backdrop-blur-xl">
+            <div class="mb-6 text-center">
+              <div
+                class="from-blood-100 to-blood-200 shadow-blood-500/20 animate-float mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br shadow-lg">
+                <svg class="text-blood-600 h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+              </div>
+              <h2 class="animate-fade-in-up text-3xl font-bold text-gray-900">Register Hospital</h2>
+              <p class="animate-fade-in-up mt-2 text-gray-500" style="animation-delay: 0.1s;">Join the BioLynk Network
+              </p>
+            </div>
+
+            <form id="hospital-register-form" class="space-y-4">
+              <!-- Hospital Basic Info -->
+              <div
+                class="rounded-2xl border border-gray-200/50 bg-gradient-to-r from-gray-50 to-gray-100 p-4 transition-all duration-300 hover:shadow-lg">
+                <h3 class="mb-3 flex items-center gap-2 text-sm font-bold uppercase text-gray-700">
+                  <svg class="text-blood-600 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                  </svg>
+                  Hospital Information
+                </h3>
+                <div class="grid grid-cols-1 gap-3">
+                  <div>
+                    <label class="mb-1 block text-xs font-medium text-gray-600">Hospital Name <span
+                        class="text-red-500">*</span></label>
+                    <input type="text" id="reg-hospital-name" required
+                      class="focus:border-blood-500 focus:ring-blood-500/20 w-full rounded-xl border-2 border-gray-200 px-4 py-2.5 transition-all focus:ring-2"
+                      placeholder="City General Hospital">
+                  </div>
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label class="mb-1 block text-xs font-medium text-gray-600">License No. <span
+                          class="text-red-500">*</span></label>
+                      <input type="text" id="reg-license" required
+                        class="focus:border-blood-500 focus:ring-blood-500/20 w-full rounded-xl border-2 border-gray-200 px-4 py-2.5 transition-all focus:ring-2"
+                        placeholder="LIC-12345">
+                    </div>
+                    <div>
+                      <label class="mb-1 block text-xs font-medium text-gray-600">Establishment Year</label>
+                      <input type="number" id="reg-establishment"
+                        class="focus:border-blood-500 focus:ring-blood-500/20 w-full rounded-xl border-2 border-gray-200 px-4 py-2.5 transition-all focus:ring-2"
+                        placeholder="1990" min="1800" max="2025">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Contact Information -->
+              <div
+                class="rounded-2xl border border-blue-200/50 bg-gradient-to-r from-blue-50 to-indigo-50 p-4 transition-all duration-300 hover:shadow-lg">
+                <h3 class="mb-3 flex items-center gap-2 text-sm font-bold uppercase text-gray-700">
+                  <svg class="h-4 w-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                  Contact Information
+                </h3>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="mb-1 block text-xs font-medium text-gray-600">Email Address <span
+                        class="text-red-500">*</span></label>
+                    <input type="email" id="reg-email" required
+                      class="focus:border-blood-500 focus:ring-blood-500/20 w-full rounded-xl border-2 border-gray-200 px-4 py-2.5 transition-all focus:ring-2"
+                      placeholder="hospital@example.com">
+                  </div>
+                  <div>
+                    <label class="mb-1 block text-xs font-medium text-gray-600">Contact No. <span
+                        class="text-red-500">*</span></label>
+                    <input type="tel" id="reg-contact" required
+                      class="focus:border-blood-500 focus:ring-blood-500/20 w-full rounded-xl border-2 border-gray-200 px-4 py-2.5 transition-all focus:ring-2"
+                      placeholder="+91 98765 43210">
+                  </div>
+                  <div class="col-span-2">
+                    <label class="mb-1 block text-xs font-medium text-gray-600">Emergency Hotline (24/7)</label>
+                    <input type="tel" id="reg-emergency"
+                      class="focus:border-blood-500 focus:ring-blood-500/20 w-full rounded-xl border-2 border-gray-200 px-4 py-2.5 transition-all focus:ring-2"
+                      placeholder="+91 1800-XXX-XXXX">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Location Information -->
+              <div
+                class="rounded-2xl border border-green-200/50 bg-gradient-to-r from-green-50 to-emerald-50 p-4 transition-all duration-300 hover:shadow-lg">
+                <h3 class="mb-3 flex items-center gap-2 text-sm font-bold uppercase text-gray-700">
+                  <svg class="h-4 w-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  Location <span class="text-red-500">*</span>
+                </h3>
+                <div class="grid grid-cols-1 gap-3">
+                  <div>
+                    <label class="mb-1 block text-xs font-medium text-gray-600">Full Address</label>
+                    <input type="text" id="reg-address"
+                      class="focus:border-blood-500 focus:ring-blood-500/20 w-full rounded-xl border-2 border-gray-200 px-4 py-2.5 transition-all focus:ring-2"
+                      placeholder="123 Medical Avenue, City Center">
+                  </div>
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label class="mb-1 block text-xs font-medium text-gray-600">City</label>
+                      <input type="text" id="reg-city"
+                        class="focus:border-blood-500 focus:ring-blood-500/20 w-full rounded-xl border-2 border-gray-200 px-4 py-2.5 transition-all focus:ring-2"
+                        placeholder="Mumbai">
+                    </div>
+                    <div>
+                      <label class="mb-1 block text-xs font-medium text-gray-600">State</label>
+                      <input type="text" id="reg-state"
+                        class="focus:border-blood-500 focus:ring-blood-500/20 w-full rounded-xl border-2 border-gray-200 px-4 py-2.5 transition-all focus:ring-2"
+                        placeholder="Maharashtra">
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-3 gap-3">
+                    <div>
+                      <label class="mb-1 block text-xs font-medium text-gray-600">Latitude</label>
+                      <input type="text" id="reg-lat" readonly
+                        class="w-full cursor-not-allowed rounded-xl border-2 border-gray-200 bg-gray-100 px-4 py-2.5 text-gray-500"
+                        placeholder="0.0000">
+                    </div>
+                    <div>
+                      <label class="mb-1 block text-xs font-medium text-gray-600">Longitude</label>
+                      <input type="text" id="reg-lng" readonly
+                        class="w-full cursor-not-allowed rounded-xl border-2 border-gray-200 bg-gray-100 px-4 py-2.5 text-gray-500"
+                        placeholder="0.0000">
+                    </div>
+                    <div class="flex flex-col gap-2">
+                      <button type="button" id="reg-detect-loc"
+                        class="flex flex-1 items-center justify-center gap-2 rounded-xl border border-blue-100 bg-blue-50 py-2.5 text-sm font-bold text-blue-600 transition-all hover:bg-blue-100">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        Detect
+                      </button>
+                    </div>
+                  </div>
+                  <div id="reg-loc-status" class="flex items-center gap-2 text-xs font-medium">
+                    <span class="h-2 w-2 rounded-full bg-gray-300"></span>
+                    <span class="text-gray-400">Location not set (required)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Security -->
+              <div
+                class="rounded-2xl border border-purple-200/50 bg-gradient-to-r from-purple-50 to-violet-50 p-4 transition-all duration-300 hover:shadow-lg">
+                <h3 class="mb-3 flex items-center gap-2 text-sm font-bold uppercase text-gray-700">
+                  <svg class="h-4 w-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                  Security
+                </h3>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="mb-1 block text-xs font-medium text-gray-600">Password <span
+                        class="text-red-500">*</span></label>
+                    <input type="password" id="reg-password" required minlength="8"
+                      class="focus:border-blood-500 focus:ring-blood-500/20 w-full rounded-xl border-2 border-gray-200 px-4 py-2.5 transition-all focus:ring-2"
+                      placeholder="Min 8 characters">
+                  </div>
+                  <div>
+                    <label class="mb-1 block text-xs font-medium text-gray-600">Confirm Password <span
+                        class="text-red-500">*</span></label>
+                    <input type="password" id="reg-confirm-password" required minlength="8"
+                      class="focus:border-blood-500 focus:ring-blood-500/20 w-full rounded-xl border-2 border-gray-200 px-4 py-2.5 transition-all focus:ring-2"
+                      placeholder="Confirm password">
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-2">
+                <input type="checkbox" id="reg-terms" required
+                  class="text-blood-600 focus:ring-blood-500 mt-1 h-4 w-4 rounded border-gray-300">
+                <label for="reg-terms" class="text-xs text-gray-600">
+                  I agree to the <a href="terms1.html" class="text-blood-600 hover:underline">Terms of Service</a> and
+                  <a href="privacy-policy1.html" class="text-blood-600 hover:underline">Privacy Policy</a>
+                </label>
+              </div>
+
+              <button type="submit"
+                class="from-blood-600 to-blood-700 hover:from-blood-700 hover:to-blood-800 shadow-blood-500/30 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r py-4 font-bold text-white shadow-lg transition-all">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Complete Registration
+              </button>
+            </form>
+
+            <p class="mt-6 text-center text-sm text-gray-500">
+              Already have verified access? <button id="switch-to-login"
+                class="text-blood-600 font-bold hover:underline">Login Here</button>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content (Dashboard) - Hidden by default -->
+  <main id="hospital-dashboard" class="animate-fade-in mx-auto hidden max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="mb-2 text-4xl font-bold text-gray-900">Emergency Blood Request Center</h1>
+      <p class="text-lg text-gray-600">Send emergency blood requests to nearby eligible donors in real-time</p>
+    </div>
+
+    <div class="grid gap-8 lg:grid-cols-3">
+
+      <!-- Left Column - Request Form & Stats -->
+      <div class="space-y-6 lg:col-span-1">
+
+        <!-- Hospital Info Card -->
+        <div
+          class="transform rounded-3xl border border-gray-100/50 bg-white/80 p-6 shadow-xl backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
+          <div class="mb-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <div
+                class="from-blood-100 to-blood-200 animate-float flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br shadow-lg">
+                <svg class="text-blood-600 h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+              </div>
+              <div>
+                <h2 id="hospital-name" class="animate-fade-in-up text-xl font-bold text-gray-900">City General Hospital
+                </h2>
+                <p class="animate-fade-in-up text-sm text-gray-500" style="animation-delay: 0.1s;">Emergency Blood
+                  Center</p>
+              </div>
+            </div>
+            <button id="hospital-logout-btn"
+              class="transform rounded-xl p-2 text-gray-400 transition-all hover:scale-110 hover:bg-red-50 hover:text-red-500"
+              title="Logout">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+            </button>
+          </div>
+
+          <div
+            class="animate-fade-in-up flex items-center gap-2 rounded-xl border border-green-200 bg-green-50 px-4 py-2.5 text-sm text-green-700"
+            style="animation-delay: 0.2s;">
+            <div class="relative">
+              <span class="block h-3 w-3 rounded-full bg-green-500"></span>
+              <span class="absolute inset-0 h-3 w-3 animate-ping rounded-full bg-green-500"></span>
+            </div>
+            <span class="font-semibold">Connected to BioLynk Network</span>
+          </div>
+        </div>
+
+        <!-- Send Request Card -->
+        <div
+          class="transform rounded-3xl border border-gray-100/50 bg-white/80 p-6 shadow-xl backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
+          <h3 class="animate-fade-in-up mb-4 flex items-center gap-2 text-xl font-bold text-gray-900">
+            <div
+              class="from-blood-100 to-blood-200 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br shadow-lg">
+              <svg class="text-blood-600 h-6 w-6 animate-pulse" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C8.5 7 6 10.5 6 14a6 6 0 1012 0c0-3.5-2.5-7-6-12z" />
+              </svg>
+            </div>
+            Send Emergency Request
+          </h3>
+
+          <form id="request-form" class="space-y-4">
+            <div>
+              <label class="mb-2 block text-sm font-semibold text-gray-700">Blood Group Needed</label>
+              <select id="blood-group-select" required
+                class="focus:ring-blood-500 focus:border-blood-500 w-full rounded-xl border-2 border-gray-200 bg-white px-4 py-3.5 text-lg font-medium transition-all focus:ring-2">
+                <option value="">Select blood group</option>
+                <option value="A+">A+ (A Positive)</option>
+                <option value="A-">A- (A Negative)</option>
+                <option value="B+">B+ (B Positive)</option>
+                <option value="B-">B- (B Negative)</option>
+                <option value="AB+">AB+ (AB Positive)</option>
+                <option value="AB-">AB- (AB Negative)</option>
+                <option value="O+">O+ (O Positive)</option>
+                <option value="O-">O- (O Negative - Universal)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="mb-2 block text-sm font-semibold text-gray-700">Quantity (units)</label>
+              <input type="number" id="quantity-input" required min="1" max="10" value="1"
+                class="focus:ring-blood-500 focus:border-blood-500 w-full rounded-xl border-2 border-gray-200 px-4 py-3.5 text-lg font-medium transition-all focus:ring-2">
+            </div>
+
+            <button type="submit" id="send-request-btn"
+              class="from-blood-500 to-blood-600 hover:from-blood-600 hover:to-blood-700 flex w-full transform items-center justify-center gap-3 rounded-xl bg-gradient-to-r py-4 text-lg font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+              </svg>
+              Send Emergency Request
+            </button>
+          </form>
+
+          <!-- Request Sent Feedback -->
+          <div id="request-feedback" class="mt-4 hidden">
+            <div class="rounded-xl border-2 border-green-200 bg-green-50 p-4">
+              <div class="flex items-center gap-2 text-green-700">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="font-bold">Request Sent Successfully!</span>
+              </div>
+              <p id="feedback-text" class="mt-2 text-sm text-green-600"></p>
+              <p class="mt-1 text-xs text-green-500">Waiting for donor responses...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Donor Stats Card -->
+        <div
+          class="transform rounded-3xl border border-gray-100/50 bg-white/80 p-6 shadow-xl backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
+          <h3 class="animate-fade-in-up mb-4 text-lg font-bold text-gray-900">Donors in Range (15km)</h3>
+
+          <div class="mb-4 grid grid-cols-2 gap-4">
+            <div
+              class="rounded-2xl border border-green-200 bg-gradient-to-br from-green-50 to-green-100 p-4 text-center">
+              <div id="active-donor-count" class="text-4xl font-bold text-green-600">0</div>
+              <div class="text-sm font-medium text-green-700">Active</div>
+            </div>
+            <div class="rounded-2xl border border-gray-200 bg-gradient-to-br from-gray-50 to-gray-100 p-4 text-center">
+              <div id="total-donor-count" class="text-4xl font-bold text-gray-600">0</div>
+              <div class="text-sm font-medium text-gray-500">Total</div>
+            </div>
+          </div>
+
+          <!-- Blood Group Breakdown -->
+          <h4 class="mb-3 text-sm font-semibold text-gray-700">Available by Blood Group</h4>
+          <div id="blood-group-stats" class="mb-4 grid grid-cols-4 gap-2">
+            <!-- Dynamic blood group counts -->
+          </div>
+
+          <!-- View All Donors Button -->
+          <button id="view-all-donors-btn"
+            class="from-blood-500 to-blood-600 hover:from-blood-600 hover:to-blood-700 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r py-3 font-semibold text-white transition-all">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            View All Donors
+          </button>
+        </div>
+
+        <!-- Recent Requests -->
+        <div
+          class="transform rounded-3xl border border-gray-100/50 bg-white/80 p-6 shadow-xl backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
+          <h3 class="animate-fade-in-up mb-4 text-lg font-bold text-gray-900">Recent Requests</h3>
+
+          <div id="recent-requests" class="space-y-3">
+            <div class="py-6 text-center text-sm text-gray-500">
+              <svg class="mx-auto mb-2 h-10 w-10 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+              </svg>
+              No requests sent yet
+            </div>
+          </div>
+        </div>
+
+        <!-- Pending Donations - Needs Approval -->
+        <div
+          class="transform rounded-3xl border border-gray-100/50 bg-white/80 p-6 shadow-xl backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
+          <h3 class="animate-fade-in-up mb-4 flex items-center gap-2 text-lg font-bold text-gray-900">
+            <svg class="h-5 w-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Pending Donations
+            <span id="pending-donations-count"
+              class="ml-auto rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">0</span>
+          </h3>
+
+          <div id="pending-donations" class="space-y-3">
+            <div class="py-4 text-center text-sm text-gray-500">
+              <svg class="mx-auto mb-2 h-8 w-8 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              No pending donations
+            </div>
+          </div>
+
+          <p class="mt-4 text-xs text-gray-500">
+            When a donor arrives and completes their donation, click "Approve" to confirm and generate a donation
+            certificate.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Column - Map -->
+      <div class="lg:col-span-2">
+        <div
+          class="sticky top-24 overflow-hidden rounded-3xl border border-gray-100/50 bg-white/80 shadow-2xl backdrop-blur-xl transition-all duration-300 hover:shadow-2xl">
+          <div class="border-b border-gray-100 bg-gradient-to-r from-gray-50 to-gray-100/50 p-4">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <h3 class="animate-fade-in-up flex items-center gap-2 text-xl font-bold text-gray-900">
+                <svg class="text-blood-600 h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                </svg>
+                Donor Map
+              </h3>
+              <div class="flex items-center gap-6">
+                <div class="flex items-center gap-2">
+                  <span class="bg-blood-500 h-4 w-4 rounded-full shadow"></span>
+                  <span class="text-sm font-medium text-gray-600">Active</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="h-4 w-4 rounded-full bg-green-500 shadow"></span>
+                  <span class="text-sm font-medium text-gray-600">Accepted</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="h-4 w-4 rounded-full bg-gray-400 shadow"></span>
+                  <span class="text-sm font-medium text-gray-600">Inactive</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Map Container -->
+          <div id="hospital-map" class="h-[550px] w-full"></div>
+
+          <!-- Map Controls -->
+          <div class="border-t border-gray-100 bg-gradient-to-r from-gray-50 to-gray-100/50 p-4">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <button id="refresh-map-btn"
+                  class="flex transform items-center gap-2 rounded-xl border-2 border-gray-200 bg-white/80 px-4 py-2.5 font-semibold text-gray-700 backdrop-blur-sm transition-all hover:scale-105 hover:border-gray-300 hover:bg-gray-50">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                  Refresh
+                </button>
+
+                <select id="filter-blood-group"
+                  class="rounded-xl border-2 border-gray-200 bg-white px-4 py-2.5 font-semibold text-gray-700">
+                  <option value="">All Blood Groups</option>
+                  <option value="A+">A+</option>
+                  <option value="A-">A-</option>
+                  <option value="B+">B+</option>
+                  <option value="B-">B-</option>
+                  <option value="AB+">AB+</option>
+                  <option value="AB-">AB-</option>
+                  <option value="O+">O+</option>
+                  <option value="O-">O-</option>
+                </select>
+              </div>
+
+              <div class="text-sm font-medium text-gray-500">
+                <span id="radius-info">Showing donors within 15km radius</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Accepted Donors Panel (sliding) -->
+  <div id="accepted-panel"
+    class="fixed bottom-0 left-0 right-0 z-40 max-h-[70vh] translate-y-full transform overflow-y-auto rounded-t-3xl border-t-2 border-gray-200 bg-white shadow-2xl transition-transform duration-300">
+    <div class="mx-auto max-w-5xl p-6">
+      <div class="sticky top-0 mb-6 flex items-center justify-between border-b border-gray-100 bg-white pb-4">
+        <h3 class="flex items-center gap-3 text-xl font-bold text-gray-900">
+          <div
+            class="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-green-100 to-green-200 shadow-lg">
+            <svg class="h-6 w-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <span>Donors Who Accepted</span>
+            <p class="text-sm font-normal text-gray-500">Click on a donor to view details and location</p>
+          </div>
+        </h3>
+        <button id="close-accepted-panel"
+          class="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 transition-colors hover:bg-gray-200">
+          <svg class="h-5 w-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="accepted-donors-list" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Dynamic accepted donors -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Donor Detail Modal -->
+  <div id="donor-detail-modal"
+    class="fixed inset-0 z-50 flex hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-lg transform overflow-hidden rounded-3xl bg-white shadow-2xl transition-all"
+      style="animation: slideUp 0.3s ease-out;">
+      <!-- Modal Header with Blood Group -->
+      <div id="modal-header" class="relative bg-gradient-to-r from-green-500 to-green-600 p-6 text-white">
+        <button id="close-donor-modal"
+          class="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 transition-colors hover:bg-white/30">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div class="flex items-center gap-4">
+          <div id="modal-blood-group"
+            class="flex h-20 w-20 items-center justify-center rounded-2xl border-4 border-white/30 bg-white/20">
+            <span class="text-3xl font-black">A+</span>
+          </div>
+          <div>
+            <h2 id="modal-donor-name" class="text-2xl font-bold">Donor Name</h2>
+            <div class="mt-2 flex items-center gap-2">
+              <span class="rounded-full bg-white/20 px-3 py-1 text-sm font-semibold">✓ Accepted Request</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="space-y-4 p-6">
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-3 gap-3">
+          <div class="rounded-xl bg-gray-50 p-4 text-center">
+            <div class="text-2xl font-bold text-gray-900" id="modal-age">--</div>
+            <div class="text-xs font-medium text-gray-500">AGE</div>
+          </div>
+          <div class="rounded-xl bg-gray-50 p-4 text-center">
+            <div class="text-2xl font-bold text-gray-900" id="modal-weight">--</div>
+            <div class="text-xs font-medium text-gray-500">WEIGHT (kg)</div>
+          </div>
+          <div class="rounded-xl bg-gray-50 p-4 text-center">
+            <div class="text-blood-600 text-2xl font-bold" id="modal-distance">--</div>
+            <div class="text-xs font-medium text-gray-500">DISTANCE (km)</div>
+          </div>
+        </div>
+
+        <!-- Details List -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between rounded-xl bg-gray-50 p-3">
+            <span class="flex items-center gap-2 text-gray-600">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              Last Donation
+            </span>
+            <span id="modal-last-donation" class="font-semibold text-gray-900">Never</span>
+          </div>
+
+          <div class="flex items-center justify-between rounded-xl bg-gray-50 p-3">
+            <span class="flex items-center gap-2 text-gray-600">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Estimated Arrival
+            </span>
+            <span id="modal-eta" class="font-semibold text-green-600">~15 min</span>
+          </div>
+
+          <div class="flex items-center justify-between rounded-xl border border-green-200 bg-green-50 p-3">
+            <span class="flex items-center gap-2 text-green-700">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Status
+            </span>
+            <span class="font-semibold text-green-700">On the way to hospital</span>
+          </div>
+        </div>
+
+        <!-- Location Section -->
+        <div class="border-t border-gray-100 pt-4">
+          <h4 class="mb-3 flex items-center gap-2 font-semibold text-gray-700">
+            <svg class="text-blood-500 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            Donor Location
+          </h4>
+          <p id="modal-location-text" class="mb-3 text-sm text-gray-600">Lat: --, Lng: --</p>
+
+          <button id="view-location-btn"
+            class="from-blood-500 to-blood-600 hover:from-blood-600 hover:to-blood-700 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r py-3 font-bold text-white shadow-lg transition-all hover:shadow-xl">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+            </svg>
+            View Donor on Map
+          </button>
+        </div>
+
+        <!-- Hospital Details Section -->
+        <div class="border-t border-gray-100 pt-4">
+          <h4 class="mb-3 flex items-center gap-2 font-semibold text-gray-700">
+            <svg class="h-5 w-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+            Hospital Details
+          </h4>
+          <div id="hospital-details"
+            class="rounded-xl border border-green-200 bg-gradient-to-r from-green-50 to-emerald-50 p-4">
+            <div class="mb-3 flex items-center gap-3">
+              <div
+                class="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-green-100 to-green-200">
+                <svg class="h-6 w-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+              </div>
+              <div>
+                <h5 id="modal-hospital-name" class="font-bold text-gray-900">--</h5>
+                <p id="modal-hospital-address" class="text-sm text-gray-500">--</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-sm">
+              <div class="flex items-center gap-2">
+                <svg class="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                <span id="modal-hospital-contact" class="text-gray-600">--</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg class="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                </svg>
+                <span id="modal-hospital-distance" class="text-gray-600">--</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Route Button -->
+          <button id="route-to-hospital-btn"
+            class="animate-fade-in-up mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-green-500 to-green-600 py-3 font-bold text-white shadow-lg transition-all hover:from-green-600 hover:to-green-700 hover:shadow-xl">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+            </svg>
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+            </svg>
+            Get Route to Hospital
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- All Donors Panel (full screen overlay) -->
+  <div id="all-donors-panel" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm">
+    <div class="ml-auto flex h-full w-full flex-col overflow-hidden bg-white shadow-2xl md:w-[500px]"
+      style="animation: slideInRight 0.3s ease-out;">
+      <!-- Header -->
+      <div class="from-blood-500 to-blood-600 bg-gradient-to-r p-6 text-white">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-white/20">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-xl font-bold">All Registered Donors</h2>
+              <p class="text-sm opacity-80">Click on any donor to view location</p>
+            </div>
+          </div>
+          <button id="close-all-donors-btn"
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 transition-colors hover:bg-white/30">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Donors List -->
+      <div id="all-donors-list" class="flex-1 space-y-3 overflow-y-auto p-4">
+        <!-- Dynamic donor cards -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Location Picker Modal -->
+  <div id="location-picker-modal"
+    class="fixed inset-0 z-50 flex hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+    <div
+      class="flex h-[80vh] w-full max-w-4xl scale-95 transform flex-col overflow-hidden rounded-3xl bg-white opacity-0 shadow-2xl transition-all"
+      id="location-picker-content">
+      <!-- Header -->
+      <div class="flex items-center justify-between bg-gray-900 p-4 text-white">
+        <h3 class="flex items-center gap-2 text-lg font-bold">
+          <svg class="h-5 w-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          Select Hospital Location
+        </h3>
+        <button id="close-picker-modal" class="rounded-full p-2 transition-colors hover:bg-white/10">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Map -->
+      <div class="relative flex-1 bg-gray-100">
+        <div id="picker-map" class="h-full w-full"></div>
+
+        <!-- Search Box Overlay -->
+        <div class="pointer-events-none absolute left-4 right-16 top-4 max-w-sm">
+          <!-- Google Maps places search could go here, but for now just instructions -->
+          <div class="rounded-xl border border-gray-200 bg-white/90 p-3 shadow-lg backdrop-blur">
+            <p class="text-sm font-semibold text-gray-700">Click anywhere on the map to pin location</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="flex items-center justify-between border-t border-gray-100 bg-white p-4">
+        <div class="text-sm text-gray-600">
+          <span class="font-bold text-gray-900">Selected:</span>
+          <span id="picked-coords" class="font-mono">None</span>
+        </div>
+        <button id="confirm-location-btn" disabled
+          class="cursor-not-allowed rounded-xl bg-gray-300 px-6 py-2.5 font-bold text-white transition-all">
+          Confirm Location
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @keyframes slideInRight {
+      from {
+        transform: translateX(100%);
+      }
+
+      to {
+        transform: translateX(0);
+      }
+    }
+  </style>
+
+
+  <!-- Scripts -->
+  <script type="module" src="js/storage1.js"></script>
+  <script src="js/notifications1.js"></script>
+  <script src="js/maps1.js"></script>
+  <script src="js/hospital1.js"></script>
+
+  <script>
+    // Initialize
+    let mapManager = null;
+    let requestPollingInterval = null;
+
+    // Check if hospital is already logged in (async - wait for module to load)
+    // Note: getHospital() is now async, so we handle it in DOMContentLoaded
+
+    async function initHospital() {
+      // Get hospital location (using browser geolocation or default)
+      let hospitalLocation = { lat: 28.6139, lng: 77.2090 }; // Default: Delhi
+
+      try {
+        const position = await new Promise((resolve, reject) => {
+          navigator.geolocation.getCurrentPosition(resolve, reject, {
+            enableHighAccuracy: true,
+            timeout: 5000
+          });
+        });
+        hospitalLocation = {
+          lat: position.coords.latitude,
+          lng: position.coords.longitude
+        };
+      } catch (e) {
+        console.log('Using default hospital location');
+      }
+
+      hospitalManager.init({
+        name: 'City General Hospital',
+        location: hospitalLocation
+      });
+    }
+
+    async function initMap() {
+      mapManager = new MapManager('hospital-map', {
+        defaultCenter: hospitalManager.getHospital().location,
+        defaultZoom: 13,
+        radiusKm: 15
+      });
+
+      await mapManager.init();
+      hospitalManager.setMapManager(mapManager);
+
+      // Add hospital marker
+      const hospital = hospitalManager.getHospital();
+      mapManager.addHospitalMarker(hospital.location, hospital.name);
+    }
+
+    function updateDonorDisplay(bloodGroup = null) {
+      // Update map markers
+      const donorCount = hospitalManager.updateMapWithDonors(bloodGroup);
+
+      // Update stats
+      const counts = hospitalManager.getDonorCounts();
+      document.getElementById('active-donor-count').textContent = counts.active;
+      document.getElementById('total-donor-count').textContent = counts.total;
+
+      // Update blood group stats
+      const bloodGroupStats = document.getElementById('blood-group-stats');
+      bloodGroupStats.innerHTML = Object.entries(counts.byBloodGroup).map(([group, count]) => `
+        <div class="text-center p-2.5 rounded-xl ${count > 0 ? 'bg-gradient-to-br from-green-50 to-green-100 border border-green-200' : 'bg-gray-50 border border-gray-200'}">
+          <div class="text-sm font-bold ${count > 0 ? 'text-green-600' : 'text-gray-400'}">${group}</div>
+          <div class="text-xl font-bold ${count > 0 ? 'text-green-700' : 'text-gray-500'}">${count}</div>
+        </div>
+      `).join('');
+    }
+
+    function setupEventListeners() {
+      // Send request form
+      document.getElementById('request-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        sendEmergencyRequest();
+      });
+
+      // Refresh map
+      document.getElementById('refresh-map-btn').addEventListener('click', () => {
+        const bloodGroup = document.getElementById('filter-blood-group').value;
+        updateDonorDisplay(bloodGroup || null);
+        updateRecentRequests();
+        notificationManager.showToast('Map & data refreshed', 'info');
+      });
+
+      // Filter by blood group
+      document.getElementById('filter-blood-group').addEventListener('change', (e) => {
+        updateDonorDisplay(e.target.value || null);
+      });
+
+      // Close accepted panel
+      document.getElementById('close-accepted-panel').addEventListener('click', () => {
+        document.getElementById('accepted-panel').classList.add('translate-y-full');
+      });
+
+      // View All Donors button
+      document.getElementById('view-all-donors-btn').addEventListener('click', () => {
+        showAllDonorsPanel();
+      });
+
+      // Close All Donors panel
+      document.getElementById('close-all-donors-btn').addEventListener('click', () => {
+        document.getElementById('all-donors-panel').classList.add('hidden');
+      });
+
+      // Close on backdrop click
+      document.getElementById('all-donors-panel').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) {
+          e.currentTarget.classList.add('hidden');
+        }
+      });
+    }
+
+    // Show all donors in side panel with full details
+    function showAllDonorsPanel() {
+      const allDonors = getAllDonors();
+      const hospitalLocation = hospitalManager.getHospital().location;
+      const container = document.getElementById('all-donors-list');
+
+      if (allDonors.length === 0) {
+        container.innerHTML = `
+          <div class="py-12 text-center text-gray-500">
+            <svg class="mx-auto mb-4 h-16 w-16 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+            <p class="text-lg font-semibold">No donors registered yet</p>
+            <p class="mt-1 text-sm">Donors will appear here once they register</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = allDonors.map(donor => {
+          const distance = donor.location && mapManager ?
+            mapManager.calculateDistance(hospitalLocation, donor.location).toFixed(1) : '--';
+          const isActive = donor.isActive !== false;
+
+          return `
+            <div class="bg-white rounded-2xl border-2 ${isActive ? 'border-green-200' : 'border-gray-200'} p-4 cursor-pointer hover:shadow-lg transition-all donor-detail-card" data-donor='${JSON.stringify(donor).replace(/'/g, "\\'")}'>
+              <!-- Header -->
+              <div class="mb-4 flex items-center gap-4">
+                <div class="w-14 h-14 ${isActive ? 'bg-gradient-to-br from-blood-400 to-blood-600' : 'bg-gray-400'} rounded-2xl flex items-center justify-center shadow-lg">
+                  <span class="text-lg font-bold text-white">${donor.bloodGroup}</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-lg font-bold text-gray-900">${donor.name}</h4>
+                  <div class="mt-1 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full ${isActive ? 'bg-green-500' : 'bg-gray-400'}"></span>
+                    <span class="text-sm ${isActive ? 'text-green-600' : 'text-gray-500'}">${isActive ? 'Active' : 'Inactive'}</span>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <div class="text-blood-600 text-xl font-bold">${distance}</div>
+                  <div class="text-xs text-gray-500">km away</div>
+                </div>
+              </div>
+              
+              <!-- Details Grid -->
+              <div class="mb-4 grid grid-cols-4 gap-2">
+                <div class="rounded-lg bg-gray-50 p-2 text-center">
+                  <div class="text-sm font-bold text-gray-900">${donor.age || '--'}</div>
+                  <div class="text-xs text-gray-500">Age</div>
+                </div>
+                <div class="rounded-lg bg-gray-50 p-2 text-center">
+                  <div class="text-sm font-bold text-gray-900">${donor.weight || '--'}</div>
+                  <div class="text-xs text-gray-500">Weight</div>
+                </div>
+                <div class="rounded-lg bg-gray-50 p-2 text-center">
+                  <div class="text-sm font-bold text-gray-900">${donor.lastDonation ? new Date(donor.lastDonation).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : 'Never'}</div>
+                  <div class="text-xs text-gray-500">Last</div>
+                </div>
+                <div class="rounded-lg bg-gray-50 p-2 text-center">
+                  <div class="text-sm font-bold ${isActive ? 'text-green-600' : 'text-gray-500'}">${isActive ? 'Yes' : 'No'}</div>
+                  <div class="text-xs text-gray-500">Eligible</div>
+                </div>
+              </div>
+              
+              <!-- Location -->
+              <div class="flex items-center justify-between rounded-xl bg-gray-50 p-3">
+                <div class="flex items-center gap-2 text-gray-600">
+                  <svg class="text-blood-500 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  </svg>
+                  <span class="text-xs">${donor.location ? `${donor.location.lat.toFixed(4)}, ${donor.location.lng.toFixed(4)}` : 'No location'}</span>
+                </div>
+                <button class="text-blood-600 hover:text-blood-700 zoom-to-donor flex items-center gap-1 text-xs font-semibold" data-donor-id="${donor.id}">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/>
+                  </svg>
+                  Zoom to Map
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Add click handlers for zoom buttons
+        document.querySelectorAll('.zoom-to-donor').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const donorId = btn.dataset.donorId;
+            const donor = allDonors.find(d => d.id === donorId);
+            if (donor && donor.location && mapManager) {
+              zoomToDonor(donor);
+            }
+          });
+        });
+
+        // Add click handlers for cards
+        document.querySelectorAll('.donor-detail-card').forEach(card => {
+          card.addEventListener('click', () => {
+            const donor = JSON.parse(card.dataset.donor);
+            if (donor && donor.location && mapManager) {
+              zoomToDonor(donor);
+            }
+          });
+        });
+      }
+
+      // Show panel
+      document.getElementById('all-donors-panel').classList.remove('hidden');
+    }
+
+    // Zoom to donor on map
+    function zoomToDonor(donor) {
+      // Close panel
+      document.getElementById('all-donors-panel').classList.add('hidden');
+
+      // Zoom to donor
+      mapManager.map.setCenter(donor.location);
+      mapManager.map.setZoom(16);
+
+      // Find and highlight marker
+      const markerData = mapManager.markers.find(m => m.donor.id === donor.id);
+      if (markerData) {
+        markerData.marker.setAnimation(google.maps.Animation.BOUNCE);
+        setTimeout(() => {
+          markerData.marker.setAnimation(null);
+        }, 2000);
+
+        // Open info window
+        google.maps.event.trigger(markerData.marker, 'click');
+      }
+
+      notificationManager.showToast(`Viewing ${donor.name}'s location`, 'success');
+    }
+
+    function sendEmergencyRequest() {
+      const bloodGroup = document.getElementById('blood-group-select').value;
+      const quantity = document.getElementById('quantity-input').value;
+
+      if (!bloodGroup) {
+        notificationManager.showToast('Please select a blood group', 'error');
+        return;
+      }
+
+      const result = hospitalManager.sendEmergencyRequest(bloodGroup, quantity);
+
+      if (result.success) {
+        // Show feedback
+        const feedback = document.getElementById('request-feedback');
+        const feedbackText = document.getElementById('feedback-text');
+        feedbackText.textContent = `Request broadcast to ${result.eligibleDonorsCount} eligible donors within 15km radius.`;
+        feedback.classList.remove('hidden');
+
+        // Keep feedback visible (don't auto-hide)
+
+        // Update recent requests
+        updateRecentRequests();
+
+        // Highlight eligible donors on map
+        mapManager.addDonorMarkers(result.eligibleDonors);
+
+        notificationManager.showToast(`Emergency request sent for ${bloodGroup} blood! Waiting for donor responses...`, 'success');
+
+        // NOTE: We do NOT simulate donor responses!
+        // Real donors will see this in their donor portal and can accept/ignore
+      } else {
+        notificationManager.showToast(result.error || 'Failed to send request', 'error');
+      }
+    }
+
+    function updateRecentRequests() {
+      const requests = hospitalManager.getAllRequests().slice(0, 5);
+      const container = document.getElementById('recent-requests');
+
+      if (requests.length === 0) {
+        container.innerHTML = `
+          <div class="py-6 text-center text-sm text-gray-500">
+            <svg class="mx-auto mb-2 h-10 w-10 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+            No requests sent yet
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = requests.map(req => {
+        const date = new Date(req.createdAt);
+        const timeStr = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+        // Check for accepted responses from donor requests storage
+        let acceptedCount = 0;
+        const allDonorRequests = getData(STORAGE_KEYS.DONOR_REQUESTS) || {};
+        Object.values(allDonorRequests).forEach(donorReqs => {
+          donorReqs.forEach(dr => {
+            if (dr.id === req.id && dr.status === 'accepted') {
+              acceptedCount++;
+            }
+          });
+        });
+
+        const hasAccepted = acceptedCount > 0;
+
+        return `
+          <div class="flex items-center justify-between p-4 ${hasAccepted ? 'bg-gradient-to-r from-green-50 to-transparent border-l-4 border-green-500' : 'bg-gray-50'} rounded-xl">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 ${hasAccepted ? 'bg-green-100' : 'bg-blood-100'} rounded-full flex items-center justify-center">
+                <span class="text-lg font-bold ${hasAccepted ? 'text-green-600' : 'text-blood-600'}">${req.bloodGroup}</span>
+              </div>
+              <div>
+                <p class="font-semibold text-gray-900">${req.quantity} unit(s) requested</p>
+                <p class="text-sm text-gray-500">${timeStr}</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="text-sm font-bold ${hasAccepted ? 'text-green-600' : 'text-amber-500'}">
+                ${hasAccepted ? acceptedCount + ' accepted ✓' : 'Waiting...'}
+              </div>
+              ${hasAccepted ? `
+                <button class="text-blood-600 view-accepted-btn text-xs font-semibold hover:underline" data-request-id="${req.id}">
+                  View donors
+                </button>
+              ` : `
+                <span class="text-xs text-gray-400">Notified ${req.notifiedDonors?.length || 0} donors</span>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Add event listeners for view buttons
+      document.querySelectorAll('.view-accepted-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          showAcceptedDonors(btn.dataset.requestId);
+        });
+      });
+    }
+
+    function showAcceptedDonors(requestId) {
+      const allDonors = getAllDonors();
+      const allDonorRequests = getData(STORAGE_KEYS.DONOR_REQUESTS) || {};
+
+      // Find donors who accepted this request
+      const acceptedDonorIds = [];
+      Object.entries(allDonorRequests).forEach(([donorId, donorReqs]) => {
+        donorReqs.forEach(dr => {
+          if (dr.id === requestId && dr.status === 'accepted') {
+            acceptedDonorIds.push(donorId);
+          }
+        });
+      });
+
+      const acceptedDonors = allDonors.filter(d => acceptedDonorIds.includes(d.id));
+
+      const container = document.getElementById('accepted-donors-list');
+
+      if (acceptedDonors.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full py-8 text-center text-gray-500">
+            <svg class="mx-auto mb-3 h-12 w-12 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <p class="font-medium">No donors have accepted yet</p>
+            <p class="mt-1 text-sm">Waiting for responses from nearby donors...</p>
+          </div>
+        `;
+      } else {
+        const hospitalLocation = hospitalManager.getHospital().location;
+
+        container.innerHTML = acceptedDonors.map(donor => {
+          const distance = donor.location && mapManager ?
+            mapManager.calculateDistance(hospitalLocation, donor.location).toFixed(1) : '--';
+          const eta = distance !== '--' ? Math.ceil(parseFloat(distance) * 3) : '--';
+
+          return `
+            <div class="donor-card cursor-pointer rounded-2xl border-2 border-green-200 bg-gradient-to-br from-green-50 to-green-100 p-5 transition-all hover:shadow-lg" data-donor-id="${donor.id}">
+              <div class="mb-4 flex items-center gap-4">
+                <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-green-400 to-green-600 shadow-lg">
+                  <span class="text-xl font-bold text-white">${donor.bloodGroup}</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-lg font-bold text-gray-900">${donor.name}</h4>
+                  <p class="text-sm font-medium text-green-600">✓ Ready to donate</p>
+                </div>
+              </div>
+              
+              <div class="mb-4 grid grid-cols-3 gap-2">
+                <div class="rounded-lg bg-white/60 p-2 text-center">
+                  <div class="text-sm font-bold text-gray-900">${donor.age || '--'}</div>
+                  <div class="text-xs text-gray-500">Age</div>
+                </div>
+                <div class="rounded-lg bg-white/60 p-2 text-center">
+                  <div class="text-sm font-bold text-gray-900">${distance}</div>
+                  <div class="text-xs text-gray-500">km</div>
+                </div>
+                <div class="rounded-lg bg-white/60 p-2 text-center">
+                  <div class="text-sm font-bold text-green-600">~${eta}m</div>
+                  <div class="text-xs text-gray-500">ETA</div>
+                </div>
+              </div>
+              
+              <button class="from-blood-500 to-blood-600 hover:from-blood-600 hover:to-blood-700 view-donor-btn flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r py-2.5 text-sm font-semibold text-white transition-all" data-donor-id="${donor.id}">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                </svg>
+                View Details & Location
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        // Add click handlers for view buttons
+        document.querySelectorAll('.view-donor-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const donorId = btn.dataset.donorId;
+            const donor = acceptedDonors.find(d => d.id === donorId);
+            if (donor) {
+              showDonorDetailModal(donor);
+            }
+          });
+        });
+
+        // Also make entire card clickable
+        document.querySelectorAll('.donor-card').forEach(card => {
+          card.addEventListener('click', () => {
+            const donorId = card.dataset.donorId;
+            const donor = acceptedDonors.find(d => d.id === donorId);
+            if (donor) {
+              showDonorDetailModal(donor);
+            }
+          });
+        });
+
+        // Update map markers when showing accepted donors
+        acceptedDonors.forEach(donor => {
+          if (mapManager) {
+            mapManager.updateDonorMarker(donor.id, { hasAccepted: true });
+          }
+        });
+      }
+
+      // Show panel
+      document.getElementById('accepted-panel').classList.remove('translate-y-full');
+    }
+
+    // Store current donor for modal
+    let currentModalDonor = null;
+
+    // Show donor detail modal
+    function showDonorDetailModal(donor) {
+      currentModalDonor = donor;
+      const modal = document.getElementById('donor-detail-modal');
+      const hospital = hospitalManager.getHospital();
+      const hospitalLocation = hospital?.location;
+
+      // Calculate distance and ETA
+      const distance = donor.location && mapManager ?
+        mapManager.calculateDistance(hospitalLocation, donor.location).toFixed(1) : '--';
+      const eta = distance !== '--' ? Math.ceil(parseFloat(distance) * 3) : '--';
+
+      // Update modal content
+      document.getElementById('modal-blood-group').innerHTML = `<span class="text-3xl font-black">${donor.bloodGroup}</span>`;
+      document.getElementById('modal-donor-name').textContent = donor.name;
+      document.getElementById('modal-age').textContent = donor.age || '--';
+      document.getElementById('modal-weight').textContent = donor.weight || '--';
+      document.getElementById('modal-distance').textContent = distance;
+      document.getElementById('modal-eta').textContent = `~${eta} min`;
+
+      // Last donation
+      if (donor.lastDonation) {
+        document.getElementById('modal-last-donation').textContent = new Date(donor.lastDonation).toLocaleDateString();
+      } else {
+        document.getElementById('modal-last-donation').textContent = 'First-time donor 🎉';
+      }
+
+      // Update hospital details
+      const hospitalData = hospital || {};
+      document.getElementById('modal-hospital-name').textContent = hospitalData.name || '--';
+      document.getElementById('modal-hospital-address').textContent =
+        hospitalData.address ? `${hospitalData.address}, ${hospitalData.city || ''} ${hospitalData.state || ''}` :
+          hospitalLocation ? `${hospitalLocation.lat.toFixed(4)}, ${hospitalLocation.lng.toFixed(4)}` : '--';
+      document.getElementById('modal-hospital-contact').textContent = hospitalData.contact || '--';
+      document.getElementById('modal-hospital-distance').textContent =
+        hospitalLocation ? `${hospitalLocation.lat.toFixed(4)}, ${hospitalLocation.lng.toFixed(4)}` : '--';
+
+      // Show modal
+      modal.classList.remove('hidden');
+    }
+
+    // --- Global State ---
+    let pickerMap = null;
+    let pickerMarker = null;
+    let selectedPickerLocation = null;
+
+    // --- Initialization ---
+    document.addEventListener('DOMContentLoaded', async () => {
+      console.log('App initializing...');
+
+      // 1. Check Auth State
+      const savedHospital = localStorage.getItem('biolynk_hospital');
+      if (savedHospital) {
+        try {
+          const hospital = JSON.parse(savedHospital);
+          await showDashboard(hospital);
+        } catch (e) {
+          console.error('Auth load failed', e);
+          document.getElementById('hospital-auth').classList.remove('hidden');
+        }
+      } else {
+        document.getElementById('hospital-auth').classList.remove('hidden');
+      }
+
+      // 2. Setup Auth Listeners (Login/Register)
+      setupAuthListeners();
+
+      // 3. Setup Global Modal Listeners
+      setupModalListeners();
+    });
+
+    // --- Authentication Logic ---
+    // --- Authentication Logic ---
+    function setupAuthListeners() {
+      console.log('Setting up auth listeners...');
+
+      // Define handlers first
+      const showLogin = (e) => {
+        if (e) e.preventDefault();
+        console.log('Switching to Login');
+        const loginCard = document.getElementById('hospital-login-card');
+        const registerCard = document.getElementById('hospital-register-card');
+
+        if (loginCard && registerCard) {
+          registerCard.classList.add('hidden');
+          loginCard.classList.remove('hidden');
+          window.scrollTo(0, 0);
+        }
+      };
+
+      const showRegister = (e) => {
+        if (e) e.preventDefault();
+        console.log('Switching to Register');
+        const loginCard = document.getElementById('hospital-login-card');
+        const registerCard = document.getElementById('hospital-register-card');
+
+        if (loginCard && registerCard) {
+          loginCard.classList.add('hidden');
+          registerCard.classList.remove('hidden');
+          window.scrollTo(0, 0);
+        }
+      };
+
+      // Helper to safely add listener with debug
+      const safeAddBtnListener = (id, handler) => {
+        const el = document.getElementById(id);
+        if (el) {
+          // Remove old listener if possible (cloning method)
+          const newEl = el.cloneNode(true);
+          el.parentNode.replaceChild(newEl, el);
+          newEl.addEventListener('click', handler);
+          console.log(`Listener attached to ${id}`);
+        } else {
+          console.warn(`Element ${id} not found for listener`);
+        }
+      };
+
+      // Attach Navigation Listeners
+      safeAddBtnListener('show-login-btn', showLogin);
+      safeAddBtnListener('switch-to-login', showLogin);
+      safeAddBtnListener('show-register-btn', showRegister);
+      safeAddBtnListener('switch-to-register', showRegister);
+
+      // Form Submission Handlers
+      const loginForm = document.getElementById('hospital-login-form');
+      if (loginForm) {
+        const newLoginForm = loginForm.cloneNode(true);
+        loginForm.parentNode.replaceChild(newLoginForm, loginForm);
+
+        newLoginForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const id = document.getElementById('login-id').value;
+          const pass = document.getElementById('login-password').value;
+
+          if (id && pass) {
+            // Validate credentials against registered hospitals
+            const hospital = findHospitalByCredentials(id, pass);
+            if (hospital) {
+              // Save current hospital session
+              saveHospital(hospital);
+              hospitalManager.init(hospital);
+              handleAuthSuccess(hospital);
+              notificationManager.showToast('Login successful', 'success');
+            } else {
+              document.getElementById('login-error').textContent = 'Invalid credentials. Please register first.';
+              document.getElementById('login-error').classList.remove('hidden');
+            }
+          } else {
+            document.getElementById('login-error').textContent = 'Please enter ID and password';
+            document.getElementById('login-error').classList.remove('hidden');
+          }
+        });
+      }
+
+      const registerForm = document.getElementById('hospital-register-form');
+      if (registerForm) {
+        const newRegisterForm = registerForm.cloneNode(true);
+        registerForm.parentNode.replaceChild(newRegisterForm, registerForm);
+
+        newRegisterForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+
+          // Get all form values
+          const name = document.getElementById('reg-hospital-name').value.trim();
+          const license = document.getElementById('reg-license').value.trim();
+          const email = document.getElementById('reg-email').value.trim();
+          const contact = document.getElementById('reg-contact').value.trim();
+          const emergency = document.getElementById('reg-emergency').value.trim();
+          const establishment = document.getElementById('reg-establishment').value.trim();
+          const address = document.getElementById('reg-address').value.trim();
+          const city = document.getElementById('reg-city').value.trim();
+          const state = document.getElementById('reg-state').value.trim();
+          const password = document.getElementById('reg-password').value;
+          const confirmPassword = document.getElementById('reg-confirm-password').value;
+
+          // Validation
+          if (!name || !license || !email || !contact) {
+            notificationManager.showToast('Please fill in all required fields', 'error');
+            return;
+          }
+
+          // Email validation
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(email)) {
+            notificationManager.showToast('Please enter a valid email address', 'error');
+            return;
+          }
+
+          // Check if email already registered
+          if (typeof findHospitalByEmail === 'function' && findHospitalByEmail(email)) {
+            notificationManager.showToast('This email is already registered', 'error');
+            return;
+          }
+
+          // Password validation
+          if (password.length < 8) {
+            notificationManager.showToast('Password must be at least 8 characters', 'error');
+            return;
+          }
+
+          if (password !== confirmPassword) {
+            notificationManager.showToast('Passwords do not match', 'error');
+            return;
+          }
+
+          // Location validation
+          let location = { lat: 28.6139, lng: 77.2090 };
+          const lat = document.getElementById('reg-lat').value;
+          const lng = document.getElementById('reg-lng').value;
+
+          if (lat && lng) {
+            location = { lat: parseFloat(lat), lng: parseFloat(lng) };
+          } else {
+            try { location = await getGeolocation(); } catch (err) { console.log(err); }
+          }
+
+          const hospitalData = {
+            id: 'h_' + Date.now(),
+            name: name,
+            license: license,
+            email: email,
+            contact: contact,
+            emergency: emergency || null,
+            establishment: establishment || null,
+            address: address || null,
+            city: city || null,
+            state: state || null,
+            password: password,
+            location: location,
+            registeredAt: new Date().toISOString()
+          };
+
+          // Save to hospitals list for login validation
+          saveHospital(hospitalData);
+
+          // Initialize and show dashboard
+          hospitalManager.init(hospitalData);
+          handleAuthSuccess(hospitalData);
+          notificationManager.showToast('Registration successful! Welcome to BioLynk', 'success');
+        });
+      }
+
+      // Auto-Detect & Map Picker Buttons
+      const detectBtn = document.getElementById('reg-detect-loc');
+      if (detectBtn) {
+        const newDetectBtn = detectBtn.cloneNode(true);
+        detectBtn.parentNode.replaceChild(newDetectBtn, detectBtn);
+
+        newDetectBtn.addEventListener('click', async () => {
+          const btn = document.getElementById('reg-detect-loc'); // Re-select
+          const status = document.getElementById('reg-loc-status');
+          const originalText = btn.innerHTML;
+
+          btn.innerHTML = '<span class="inline-block animate-spin">⟳</span> Detecting...';
+          btn.disabled = true;
+
+          try {
+            const loc = await getGeolocation();
+            document.getElementById('reg-lat').value = loc.lat.toFixed(6);
+            document.getElementById('reg-lng').value = loc.lng.toFixed(6);
+
+            btn.innerHTML = '✓ Detected';
+            btn.className = 'flex-1 bg-green-50 text-green-600 py-2.5 rounded-xl text-sm font-bold border border-green-200 transition-all';
+            status.innerHTML = '<span class="h-2 w-2 rounded-full bg-green-500"></span><span class="font-bold text-green-600">Location set: ' + loc.lat.toFixed(4) + ', ' + loc.lng.toFixed(4) + '</span>';
+          } catch (err) {
+            btn.innerHTML = '❌ Failed';
+            setTimeout(() => {
+              btn.innerHTML = originalText;
+              btn.disabled = false;
+            }, 2000);
+          }
+        });
+      }
+
+      const pickBtn = document.getElementById('reg-map-pick');
+      if (pickBtn) {
+        const newPickBtn = pickBtn.cloneNode(true);
+        pickBtn.parentNode.replaceChild(newPickBtn, pickBtn);
+
+        newPickBtn.addEventListener('click', () => {
+          const modal = document.getElementById('location-picker-modal');
+          modal.classList.remove('hidden');
+          setTimeout(() => {
+            document.getElementById('location-picker-content').classList.remove('scale-95', 'opacity-0');
+            initPickerMap();
+          }, 50);
+        });
+      }
+
+      // Close Picker Listeners (Delegation not needed for modal parts usually)
+      const closePickerBtn = document.getElementById('close-picker-modal');
+      if (closePickerBtn) closePickerBtn.addEventListener('click', closePickerModal);
+
+      const confirmPickerBtn = document.getElementById('confirm-location-btn');
+      if (confirmPickerBtn) {
+        confirmPickerBtn.addEventListener('click', () => {
+          if (selectedPickerLocation) {
+            document.getElementById('reg-lat').value = selectedPickerLocation.lat.toFixed(6);
+            document.getElementById('reg-lng').value = selectedPickerLocation.lng.toFixed(6);
+
+            // Update UI on main form
+            const btn = document.getElementById('reg-map-pick');
+            if (btn) {
+              btn.innerHTML = '✓ Set on Map';
+              btn.className = 'flex-1 bg-green-50 text-green-600 py-2.5 rounded-xl text-sm font-bold border border-green-200 transition-all';
+            }
+
+            const status = document.getElementById('reg-loc-status');
+            if (status) status.innerHTML = '<span class="h-2 w-2 rounded-full bg-green-500"></span><span class="font-bold text-green-600">Location pinned: ' + selectedPickerLocation.lat.toFixed(4) + ', ' + selectedPickerLocation.lng.toFixed(4) + '</span>';
+
+            closePickerModal();
+          }
+        });
+      }
+    }
+
+    function handleAuthSuccess(hospitalData) {
+      hospitalManager.init(hospitalData);
+      showDashboard(hospitalData);
+    }
+
+    function getGeolocation() {
+      return new Promise((resolve, reject) => {
+        if (!navigator.geolocation) reject('Not supported');
+        navigator.geolocation.getCurrentPosition(
+          pos => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+          err => reject(err)
+        );
+      });
+    }
+
+    function initPickerMap() {
+      if (pickerMap) return;
+
+      try {
+        const defaultLoc = { lat: 28.6139, lng: 77.2090 };
+        const mapEl = document.getElementById('picker-map');
+
+        if (!mapEl || !window.google) {
+          console.error("Map element or Google API missing");
+          return;
+        }
+
+        pickerMap = new google.maps.Map(mapEl, {
+          center: defaultLoc,
+          zoom: 12,
+          disableDefaultUI: false,
+          zoomControl: true,
+          streetViewControl: false
+        });
+
+        // Try to center on user
+        getGeolocation().then(loc => pickerMap.setCenter(loc)).catch(() => { });
+
+        pickerMap.addListener('click', (e) => {
+          const loc = { lat: e.latLng.lat(), lng: e.latLng.lng() };
+          selectedPickerLocation = loc;
+
+          document.getElementById('picked-coords').textContent = `${loc.lat.toFixed(6)}, ${loc.lng.toFixed(6)}`;
+          const confirmBtn = document.getElementById('confirm-location-btn');
+          confirmBtn.disabled = false;
+          confirmBtn.classList.remove('bg-gray-300', 'cursor-not-allowed');
+          confirmBtn.classList.add('bg-green-600', 'hover:bg-green-700', 'shadow-lg');
+
+          if (pickerMarker) {
+            pickerMarker.setPosition(loc);
+            pickerMarker.setAnimation(google.maps.Animation.DROP);
+          } else {
+            pickerMarker = new google.maps.Marker({
+              position: loc,
+              map: pickerMap,
+              animation: google.maps.Animation.DROP
+            });
+          }
+        });
+      } catch (e) {
+        console.error("Error initializing picker map", e);
+      }
+    }
+
+    function closePickerModal() {
+      const modal = document.getElementById('location-picker-modal');
+      const content = document.getElementById('location-picker-content');
+      content.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => modal.classList.add('hidden'), 200);
+    }
+
+    // --- Dashboard Logic ---
+
+    // Start polling for donor responses
+    function startPolling() {
+      // Poll every 3 seconds for updated request responses
+      requestPollingInterval = setInterval(() => {
+        updateRecentRequests();
+        updatePendingDonations();
+      }, 3000);
+    }
+
+    // Stop polling
+    function stopPolling() {
+      if (requestPollingInterval) {
+        clearInterval(requestPollingInterval);
+        requestPollingInterval = null;
+      }
+    }
+
+    async function showDashboard(hospital) {
+      document.getElementById('hospital-auth').classList.add('hidden');
+      document.getElementById('hospital-dashboard').classList.remove('hidden');
+      document.getElementById('hospital-name').textContent = hospital.name;
+
+      await initMap();
+      setupDashboardListeners();
+      updateDonorDisplay();
+      updatePendingDonations();
+      startPolling();
+    }
+
+    async function initMap() {
+      const mapEl = document.getElementById('hospital-map');
+      if (!mapEl) return;
+
+      mapManager = new MapManager('hospital-map', {
+        defaultCenter: hospitalManager.getHospital().location,
+        defaultZoom: 13,
+        radiusKm: 15
+      });
+
+      await mapManager.init();
+      hospitalManager.setMapManager(mapManager);
+
+      const hospital = hospitalManager.getHospital();
+      if (hospital?.location) {
+        mapManager.addHospitalMarker(hospital.location, hospital.name);
+      }
+    }
+
+    function setupDashboardListeners() {
+      // Send Request
+      const form = document.getElementById('request-form');
+      // Replace to clear old listeners
+      const newForm = form.cloneNode(true);
+      form.parentNode.replaceChild(newForm, form);
+
+      newForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const btn = newForm.querySelector('button[type="submit"]');
+        const originalHTML = btn.innerHTML;
+
+        btn.innerHTML = '<span class="mr-2 inline-block animate-spin">⟳</span> Sending...';
+        btn.disabled = true;
+
+        setTimeout(() => {
+          sendEmergencyRequest();
+          btn.innerHTML = originalHTML;
+          btn.disabled = false;
+        }, 800);
+      });
+
+      // Refresh Map
+      document.getElementById('refresh-map-btn').addEventListener('click', function () {
+        this.classList.add('animate-spin');
+        setTimeout(() => this.classList.remove('animate-spin'), 1000);
+
+        const group = document.getElementById('filter-blood-group').value;
+        updateDonorDisplay(group);
+        updateRecentRequests();
+        notificationManager.showToast('Data refreshed', 'info');
+      });
+
+      // Filter
+      document.getElementById('filter-blood-group').addEventListener('change', (e) => {
+        updateDonorDisplay(e.target.value);
+      });
+
+      // Panel Toggles
+      document.getElementById('view-all-donors-btn').addEventListener('click', showAllDonorsPanel);
+      document.getElementById('close-all-donors-btn').addEventListener('click', () => {
+        document.getElementById('all-donors-panel').classList.add('hidden');
+      });
+      document.getElementById('close-accepted-panel').addEventListener('click', () => {
+        document.getElementById('accepted-panel').classList.add('translate-y-full');
+      });
+
+      // Backdrops
+      document.getElementById('all-donors-panel').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) e.currentTarget.classList.add('hidden');
+      });
+
+      // Logout Button
+      const logoutBtn = document.getElementById('hospital-logout-btn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', () => {
+          if (confirm('Are you sure you want to logout?')) {
+            localStorage.removeItem('biolynk_hospital');
+            location.reload();
+          }
+        });
+      }
+    }
+
+    function updateDonorDisplay(bloodGroup = null) {
+      if (!mapManager) return;
+      hospitalManager.updateMapWithDonors(bloodGroup);
+
+      const counts = hospitalManager.getDonorCounts();
+      document.getElementById('active-donor-count').textContent = counts.active;
+      document.getElementById('total-donor-count').textContent = counts.total;
+
+      const statsContainer = document.getElementById('blood-group-stats');
+      statsContainer.innerHTML = Object.entries(counts.byBloodGroup).map(([group, count]) => `
+        <div class="text-center p-2.5 rounded-xl transition-all hover:scale-105 ${count > 0 ? 'bg-gradient-to-br from-green-50 to-green-100 border border-green-200 shadow-sm' : 'bg-gray-50 border border-gray-200'}">
+          <div class="text-sm font-bold ${count > 0 ? 'text-green-600' : 'text-gray-400'}">${group}</div>
+          <div class="text-xl font-bold ${count > 0 ? 'text-green-700' : 'text-gray-500'}">${count}</div>
+        </div>
+      `).join('');
+    }
+
+    function sendEmergencyRequest() {
+      const bloodGroup = document.getElementById('blood-group-select').value;
+      const quantity = document.getElementById('quantity-input').value;
+
+      if (!bloodGroup) {
+        notificationManager.showToast('Please select a blood group', 'error');
+        return;
+      }
+
+      const result = hospitalManager.sendEmergencyRequest(bloodGroup, quantity || 1);
+
+      if (result.success) {
+        const feedback = document.getElementById('request-feedback');
+        feedback.querySelector('#feedback-text').textContent = `Request broadcast to ${result.eligibleDonorsCount} eligible donors.`;
+        feedback.classList.remove('hidden');
+        feedback.classList.add('animate-pulse');
+
+        updateRecentRequests();
+        mapManager.addDonorMarkers(result.eligibleDonors);
+        notificationManager.showToast('Emergency Request Sent!', 'success');
+      } else {
+        notificationManager.showToast(result.error, 'error');
+      }
+    }
+
+    function updateRecentRequests() {
+      const requests = hospitalManager.getAllRequests().slice(0, 5);
+      const container = document.getElementById('recent-requests');
+
+      if (requests.length === 0) {
+        container.innerHTML = '<div class="py-6 text-center text-sm text-gray-500">No requests sent yet</div>';
+        return;
+      }
+
+      container.innerHTML = requests.map((req, i) => {
+        const date = new Date(req.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+        let acceptedCount = 0;
+        const allDonorReqs = getData(STORAGE_KEYS.DONOR_REQUESTS) || {};
+        Object.values(allDonorReqs).flat().forEach(dr => {
+          if (dr.id === req.id && dr.status === 'accepted') acceptedCount++;
+        });
+
+        const hasAccepted = acceptedCount > 0;
+
+        return `
+          <div class="mb-2 flex items-center justify-between rounded-xl border border-transparent p-4 transition-all hover:border-gray-200 hover:bg-gray-50" style="animation: slideIn 0.3s ease-out forwards; animation-delay: ${i * 0.1}s">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 ${hasAccepted ? 'bg-green-100 text-green-600' : 'bg-blood-100 text-blood-600'} rounded-full flex items-center justify-center font-bold">
+                ${req.bloodGroup}
+              </div>
+              <div>
+                <div class="font-bold text-gray-800">${req.quantity} units</div>
+                <div class="text-xs text-gray-500">${date}</div>
+              </div>
+            </div>
+            <div class="text-right">
+                ${hasAccepted ?
+            `<button class="view-accepted-btn text-xs font-bold text-green-600 hover:underline" data-id="${req.id}">${acceptedCount} Accepted</button>` :
+            `<span class="text-xs font-medium text-amber-500">Waiting...</span>`
+          }
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.view-accepted-btn').forEach(btn => {
+        btn.addEventListener('click', () => showAcceptedDonors(btn.dataset.id));
+      });
+    }
+
+    // Update pending donations list (donors who have accepted and need approval)
+    async function updatePendingDonations() {
+      const hospital = hospitalManager.getHospital();
+      if (!hospital) return;
+
+      const pendingContainer = document.getElementById('pending-donations');
+      const countBadge = document.getElementById('pending-donations-count');
+
+      try {
+        // Get all requests for this hospital
+        const requests = await getRequestsByHospital(hospital.id);
+
+        // Find accepted requests (donors who accepted but not yet approved)
+        const pendingDonations = [];
+        const allDonorReqs = await getData(STORAGE_KEYS.DONOR_REQUESTS) || {};
+
+        Object.entries(allDonorReqs).forEach(([donorId, reqs]) => {
+          if (!Array.isArray(reqs)) reqs = Object.values(reqs);
+          reqs.forEach(r => {
+            // Find if this request belongs to our hospital and is accepted
+            const request = requests.find(req => req.id === r.id);
+            if (request && r.status === 'accepted') {
+              pendingDonations.push({
+                donorId,
+                requestId: r.id,
+                bloodGroup: request.bloodGroup,
+                donorName: r.donorName || 'Donor',
+                acceptedAt: r.respondedAt
+              });
+            }
+          });
+        });
+
+        countBadge.textContent = pendingDonations.length;
+
+        if (pendingDonations.length === 0) {
+          pendingContainer.innerHTML = `
+            <div class="py-4 text-center text-sm text-gray-500">
+              <svg class="mx-auto mb-2 h-8 w-8 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              No pending donations
+            </div>
+          `;
+          return;
+        }
+
+        pendingContainer.innerHTML = pendingDonations.map((pd, i) => `
+          <div class="flex items-center justify-between rounded-xl border border-amber-200 bg-amber-50 p-3 transition-all" style="animation: slideIn 0.3s ease-out forwards; animation-delay: ${i * 0.1}s">
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-full bg-amber-100 font-bold text-amber-700">
+                ${pd.bloodGroup}
+              </div>
+              <div>
+                <div class="font-semibold text-gray-800">${pd.donorName}</div>
+                <div class="text-xs text-gray-500">Accepted ${new Date(pd.acceptedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>
+              </div>
+            </div>
+            <button 
+              class="approve-donation-btn rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-green-700"
+              data-donor-id="${pd.donorId}"
+              data-request-id="${pd.requestId}"
+              data-blood-group="${pd.bloodGroup}">
+              Approve
+            </button>
+          </div>
+        `).join('');
+
+        // Attach approve handlers
+        pendingContainer.querySelectorAll('.approve-donation-btn').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const donorId = btn.dataset.donorId;
+            const requestId = btn.dataset.requestId;
+            const bloodGroup = btn.dataset.bloodGroup;
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="inline-block animate-spin">⟳</span>';
+
+            // Create donation record and approve
+            const donationId = generateId();
+            const donation = {
+              id: donationId,
+              donorId,
+              hospitalId: hospital.id,
+              hospitalName: hospital.name,
+              requestId,
+              bloodGroup,
+              status: 'pending',
+              createdAt: new Date().toISOString()
+            };
+
+            await saveDonation(donation);
+            const result = await approveDonation(donationId, donorId);
+
+            if (result.success) {
+              notificationManager.showToast(`Donation approved! Number: ${result.donationNumber}`, 'success');
+              updatePendingDonations();
+            } else {
+              notificationManager.showToast('Approval failed: ' + (result.error || 'Unknown error'), 'error');
+              btn.disabled = false;
+              btn.innerHTML = 'Approve';
+            }
+          });
+        });
+      } catch (e) {
+        console.error('Error updating pending donations:', e);
+      }
+    }
+
+    function showAcceptedDonors(requestId) {
+      // ... (Logic to show accepted donors panel) ...
+      // Re-implementing concise version
+      const allDonors = getAllDonors();
+      const allDonorReqs = getData(STORAGE_KEYS.DONOR_REQUESTS) || {};
+      const acceptedIds = [];
+
+      Object.entries(allDonorReqs).forEach(([dId, reqs]) => {
+        reqs.forEach(r => {
+          if (r.id === requestId && r.status === 'accepted') acceptedIds.push(dId);
+        });
+      });
+
+      const donors = allDonors.filter(d => acceptedIds.includes(d.id));
+      const container = document.getElementById('accepted-donors-list');
+
+      if (donors.length === 0) {
+        container.innerHTML = '<div class="col-span-full p-8 text-center text-gray-500">No accepted donors found.</div>';
+      } else {
+        container.innerHTML = donors.map(d => `
+                <div class="donor-card cursor-pointer rounded-xl border border-green-200 bg-green-50 p-4 transition-all hover:shadow-md" data-json='${JSON.stringify(d).replace(/'/g, "&#39;")}'>
+                    <div class="flex items-center gap-3">
+                        <span class="text-lg font-bold text-green-700">${d.bloodGroup}</span>
+                        <div class="flex-1">
+                            <div class="font-bold text-gray-900">${d.name}</div>
+                            <div class="text-xs text-green-600">On the way</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+        container.querySelectorAll('.donor-card').forEach(card => {
+          card.addEventListener('click', () => {
+            const d = JSON.parse(card.dataset.json);
+            showDonorDetailModal(d);
+          });
+        });
+      }
+      document.getElementById('accepted-panel').classList.remove('translate-y-full');
+    }
+
+    function showAllDonorsPanel() {
+      const donors = getAllDonors();
+      const container = document.getElementById('all-donors-list');
+
+      container.innerHTML = donors.map(d => `
+            <div class="mb-2 flex items-center justify-between rounded-xl border bg-white p-3 hover:shadow-sm">
+                <div class="flex items-center gap-3">
+                    <span class="w-8 font-bold text-gray-700">${d.bloodGroup}</span>
+                    <div>
+                        <div class="text-sm font-semibold">${d.name}</div>
+                        <div class="text-xs ${d.isActive ? 'text-green-500' : 'text-gray-400'}">${d.isActive ? 'Active' : 'Inactive'}</div>
+                    </div>
+                </div>
+                <button class="zoom-btn rounded-lg bg-gray-100 p-2 text-xs font-bold hover:bg-gray-200" data-id="${d.id}">Locate</button>
+            </div>
+        `).join('');
+
+      container.querySelectorAll('.zoom-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const donor = donors.find(d => d.id === btn.dataset.id);
+          if (donor) zoomToDonor(donor);
+        });
+      });
+
+      document.getElementById('all-donors-panel').classList.remove('hidden');
+    }
+
+    function zoomToDonor(donor) {
+      document.getElementById('all-donors-panel').classList.add('hidden');
+      if (mapManager && donor.location) {
+        mapManager.map.setCenter(donor.location);
+        mapManager.map.setZoom(16);
+        /* simpler animation to avoid potential errors */
+      }
+    }
+
+    function setupModalListeners() {
+      // Common modal close handlers
+      document.getElementById('close-donor-modal').addEventListener('click', () => {
+        document.getElementById('donor-detail-modal').classList.add('hidden');
+      });
+
+      document.getElementById('view-location-btn').addEventListener('click', () => {
+        // Zoom to donor location on map
+        const modal = document.getElementById('donor-detail-modal');
+        if (currentModalDonor && currentModalDonor.location && mapManager) {
+          mapManager.focusOnDonor(currentModalDonor.id);
+          notificationManager.showToast('Showing donor location on map', 'info');
+        }
+        modal.classList.add('hidden');
+      });
+
+      // Route to hospital button
+      document.getElementById('route-to-hospital-btn').addEventListener('click', () => {
+        const hospital = hospitalManager.getHospital();
+        if (hospital && hospital.location) {
+          // Open Google Maps with directions to hospital
+          const { lat, lng } = hospital.location;
+          const url = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+          window.open(url, '_blank');
+          notificationManager.showToast('Opening route to hospital in Google Maps', 'success');
+        } else {
+          notificationManager.showToast('Hospital location not set', 'error');
+        }
+      });
+    }
+
+  </script>
+
+</body>
+
+</html>
